@@ -1,0 +1,33 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Master Series · BOOKIVO</title>
+<style>
+@font-face{font-family:Termes;src:url(termes.otf);font-weight:bold}
+*{box-sizing:border-box}body{--bg:#f3f6fc;--paper:white;--ink:#102447;--sub:#506482;--blue:#1556ce;--line:#dae3f3;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui;margin:0;padding-bottom:110px}
+body.dark{--bg:#0b1324;--paper:#15233c;--ink:#f1f6ff;--sub:#b6c9e6;--line:#304360;--blue:#8abaff;color-scheme:dark}
+header,nav{background:var(--paper);border-bottom:1px solid var(--line)}
+.row,header>div,nav{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+main,header>div{max-width:1070px;margin:auto;padding:20px}
+header strong{margin-right:auto;font:bold 24px Termes;color:var(--blue)}
+button,input,textarea,select{font:inherit;background:var(--paper);color:inherit;border:1px solid var(--line);padding:10px 14px;border-radius:13px;max-width:100%}
+button{font-weight:650;cursor:pointer;transition:.2s}button:hover{transform:translateY(-2px);border-color:var(--blue)}button:active{scale:.96}
+.primary,nav .active{background:#1556ce;color:white;border-color:transparent}
+nav{position:fixed;bottom:0;left:0;right:0;justify-content:center;padding:10px 4px calc(10px + env(safe-area-inset-bottom));border-top:1px solid var(--line);z-index:2}
+nav button{border:none;font-size:14px}
+h1,h2,h3{font:bold  clamp(32px,5vw,52px)/1.05 Termes,Georgia;margin:12px 0;letter-spacing:-.025em}h2{font-size:27px}h3{font-size:22px}p,small{color:var(--sub)}small{font-size:13px}section,article{background:var(--paper);padding:22px;border-radius:22px;border:1px solid var(--line);margin:14px 0;animation:enter .35s ease-out}
+.hero{background:radial-gradient(circle at 90% 30%,#4380ff,#124fc4 40%,#0b307b);color:white;justify-content:space-between;padding:30px}.hero small,.hero p{color:#e4efff}.hero button{background:white;color:#1246a1}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.card{display:flex;align-items:center;text-align:left;gap:15px;padding:18px;border-radius:20px;border-left:5px solid var(--accent);animation:enter .4s ease-out}
+.card img{width:23%;filter:drop-shadow(0 8px 6px #0002)}.card span{flex:1}.card b{display:block;font:bold 23px/1.12 Termes;margin-bottom:8px}
+.ring{background:conic-gradient(#8ce9df var(--pct),#ffffff35 0);display:grid;place-items:center;width:118px;height:118px;border-radius:50%;animation:enter .6s}.ring b{background:#124ac0;width:96px;line-height:96px;text-align:center;border-radius:50%;font-size:27px}
+progress{width:100%;height:12px;accent-color:var(--accent);display:block;margin:10px 0}
+.days{display:grid;grid-template-columns:repeat(10,1fr);gap:7px}.days button{padding:10px 0}.checked{background:#04745f;color:white;animation:pop .4s}.locked{color:var(--sub);border-style:dashed}
+textarea{width:100%;min-height:120px}label{display:grid;gap:6px;margin:12px 0;font-weight:600}
+.chart{display:flex;align-items:end;height:165px;gap:4px;border-bottom:1px solid var(--line);margin:18px 0 8px}
+.bar{background:linear-gradient(#499afc,#124cca);flex:1;border-radius:5px 5px 0 0;animation:rise .5s;transform-origin:bottom;min-height:3px}
+#msg{position:fixed;left:50%;transform:translateX(-50%);bottom:100px;padding:14px 20px;background:#086551;color:white;border-radius:14px;z-index:5;width:max-content;max-width:90%}#msg.error{background:#b51932}
+@keyframes rise{from{transform:scaleY(0)}}@keyframes enter{from{opacity:.1;translate:0 10px}}@keyframes pop{50%{scale:1.17}}
+@media(max-width:680px){main,header>div{padding:13px}.grid{grid-template-columns:1fr}.days{grid-template-columns:repeat(5,1fr)}.hero{padding:18px}.hero>div:first-child{flex:1}.ring{width:85px;height:85px}.ring b{width:69px;line-height:69px;font-size:21px}nav{gap:1px}nav button,header button{padding:11px 8px;font-size:13px}header strong{font-size:19px}.card img{width:67px}section{padding:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{nav,header,button,#msg{display:none}body{background:white;color:black}article,section{break-inside:avoid}*{print-color-adjust:exact}}
+</style>
+<header><div><strong>BOOKIVO</strong><button id="audio">Sound on</button><button id="theme">Dark mode</button></div></header>
+<main id="app">Opening your trackers…</main><nav></nav><div id="msg" role="status" hidden></div><input type="file" id="file" accept=".json" hidden><script src="app.js"></script></html>
